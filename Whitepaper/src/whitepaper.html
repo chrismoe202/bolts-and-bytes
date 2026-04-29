@@ -1,0 +1,1162 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Whitepaper · Simulation in der MedTech · bolts&amp;bytes engineering</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="whitepaper.css">
+<template id="__bundler_thumbnail">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <rect width="400" height="400" fill="#0E1B2C"/>
+  <g transform="translate(120,120)" fill="none" stroke="#E8C547" stroke-width="6" stroke-linecap="round">
+    <rect x="0" y="0" width="160" height="200" rx="6"/>
+    <line x1="24" y1="48" x2="136" y2="48"/>
+    <line x1="24" y1="80" x2="136" y2="80"/>
+    <line x1="24" y1="112" x2="100" y2="112"/>
+    <line x1="24" y1="152" x2="136" y2="152"/>
+  </g>
+</svg>
+</template>
+</head>
+<body>
+<div class="viewer">
+
+<!-- ============================================================
+     PAGE 1 — COVER
+============================================================ -->
+<section class="page cover" data-screen-label="01 Cover">
+  <div class="cover-grid"></div>
+  <div class="cover-content">
+    <div class="cover-top">
+      <div class="cover-mark">
+        <span class="mark-bars"><span></span><span></span><span></span></span>
+        <span class="mark-text">bolts&amp;bytes engineering<small>Ingenieurbüro · Salzburg</small></span>
+      </div>
+      <div class="cover-meta">
+        Whitepaper · 2026/01<br>
+        DE · 24 Seiten<br>
+        Christoph Moosbauer
+      </div>
+    </div>
+
+    <div>
+      <div class="cover-eyebrow">Whitepaper für MedTech-KMU</div>
+      <h1 class="cover-title">Simulation<br>in der <span class="accent">MedTech.</span></h1>
+      <p class="cover-sub">Klein anfangen statt groß auslagern. Ein praxisnaher Einstieg mit FEM, CFD und CAPA als zweiter Säule.</p>
+      <p class="cover-desc">Für Heads of R&amp;D in MedTech-Unternehmen unter 250 Mitarbeitenden, ohne eigene Berechnungsabteilung, mit MDR im Nacken.</p>
+    </div>
+
+    <div class="cover-bottom">
+      <div class="cover-author">
+        <span class="label">Autor</span>
+        <span class="name">Christoph Moosbauer</span>
+        <span class="role">Geschäftsführer · bolts&amp;bytes engineering e.U.</span>
+        <span class="role" style="margin-top:6px; opacity:.55; font-family:var(--font-mono); font-size:8pt; letter-spacing:.05em;">Salzburg · April 2026</span>
+      </div>
+      <div class="cover-stamp">
+        Ausgabe<span class="num">01 / 2026</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     PAGE 2 — Inhalt / TOC
+============================================================ -->
+<section class="page" data-screen-label="02 Inhalt">
+  <div class="page-header">
+    <span class="ph-mark"><span class="bar"></span><span class="bar t"></span> bolts&amp;bytes engineering</span>
+    <span>Whitepaper · Simulation in der MedTech</span>
+  </div>
+  <div class="page-pad">
+    <div class="eyebrow">Inhalt</div>
+    <h1 class="chapter-title" style="margin-top:5mm; font-size:30pt;">Was Sie auf den<br>nächsten Seiten finden.</h1>
+    
+
+    <ol class="toc-list" style="margin-top:6mm;">
+      <li class="heavy"><span class="num">00</span><span><span class="ttl">Executive Summary</span><span class="sub">Die Kernbotschaft auf einer Seite.</span></span><span class="pg">03</span></li>
+      <li><span class="num">01</span><span><span class="ttl">Worum es geht, und warum jetzt</span><span class="sub">Veränderte Rahmenbedingungen, zwei Säulen, vier Ergebnisse.</span></span><span class="pg">04</span></li>
+      <li><span class="num">02</span><span><span class="ttl">Simulation in der MedTech läuft anders</span><span class="sub">Regulatorischer Rahmen, Context of Use, Modellrisiko.</span></span><span class="pg">06</span></li>
+      <li><span class="num">03</span><span><span class="ttl">Wo Simulation in der KMU-Praxis Wert schafft</span><span class="sub">Drei Anwendungsfelder mit Fallbeispielen.</span></span><span class="pg">09</span></li>
+      <li><span class="num">04</span><span><span class="ttl">Die zweite Säule: CAPA und Troubleshooting</span><span class="sub">Drei Beispiele aus der Praxis. Wirksamkeitsnachweis als Hebel.</span></span><span class="pg">12</span></li>
+      <li><span class="num">05</span><span><span class="ttl">Typische Fehler beim Einstieg</span><span class="sub">Fünf Stolperfallen — und wie man sie umgeht.</span></span><span class="pg">15</span></li>
+      <li><span class="num">06</span><span><span class="ttl">Wie ein KMU realistisch einsteigt</span><span class="sub">Drei Stufen, Werkzeugwahl, Schnellstart-Checkliste.</span></span><span class="pg">17</span></li>
+      <li><span class="num">07</span><span><span class="ttl">Was in 2 bis 4 Jahren auf Sie zukommt</span><span class="sub">Drei Schubladen: heute, im Kommen, noch Forschung.</span></span><span class="pg">19</span></li>
+      <li class="heavy"><span class="num">A</span><span><span class="ttl">Glossar</span><span class="sub">Die wichtigsten Begriffe kompakt erklärt.</span></span><span class="pg">21</span></li>
+      <li><span class="num">B</span><span><span class="ttl">Regulatorischer Schnellüberblick</span><span class="sub">Acht Dokumente, mit denen Sie auskommen.</span></span><span class="pg">22</span></li>
+      <li><span class="num">C</span><span><span class="ttl">Quellen &amp; weiterführende Materialien</span><span class="sub">Endnoten, Studien, Tools, Branchenstellen.</span></span><span class="pg">23</span></li>
+    </ol>
+
+  </div>
+  <div class="page-footer">
+    <span>bolts&amp;bytes engineering · Salzburg</span>
+    <span class="pf-num">02</span>
+  </div>
+</section>
+
+<!-- ============================================================
+     PAGE 3 — Executive Summary
+============================================================ -->
+<section class="page" data-screen-label="03 Executive Summary">
+  <div class="page-header">
+    <span class="ph-mark"><span class="bar"></span><span class="bar t"></span> bolts&amp;bytes engineering</span>
+    <span>00 · Executive Summary</span>
+  </div>
+  <div class="page-pad">
+    <div class="eyebrow">Executive Summary</div>
+    <h1 class="chapter-title" style="margin-top:5mm; font-size:34pt;">Die Kernbotschaft<br>auf einer Seite.</h1>
+
+    <p class="lead" style="margin-top:6mm;">Simulation in der Medizintechnik gilt vielen als Großkonzern-Thema — Lizenzen, Cluster, mehrjähriger Aufbauplan.</p>
+    <p>Für ein KMU mit 200 Personen und fünf Konstrukteur:innen passt das Bild nicht. Cloud-Werkzeuge, FDA Credibility Guidance 2023, FDA QMSR seit 02.02.2026 und die MDR-Revision haben das Spielfeld verändert. Der Trick: klein anfangen. Eine Frage, ein einfaches Modell, drei Tage Aufwand.</p>
+
+    <p class="claim-line" style="margin: 5mm 0 6mm;">„So einfach wie möglich, so komplex wie nötig."</p>
+
+    <div class="bignum-row">
+      <div class="bignum"><span class="v">3<small>&nbsp;Tage</small></span><div class="l">Realistischer Aufwand für einen ersten Quick Check an einem konkreten Fall im Haus.</div></div>
+      <div class="bignum"><span class="v">2<small>&nbsp;Säulen</small></span><div class="l">Designphase und CAPA / Troubleshooting. Für KMU oft die zweite zuerst.</div></div>
+      <div class="bignum"><span class="v"><span class="acc">2026</span></span><div class="l">FDA QMSR in Kraft. CAPA rückt regulatorisch enger in den Fokus.</div></div>
+    </div>
+
+    <h3 class="sub-title">Vier Dinge, die Sie aus diesem Whitepaper mitnehmen</h3>
+    <ol class="numbered" style="margin-top:3mm;">
+      <li>Eine ehrliche Einordnung, was Simulation in der MedTech heute kann und wo die Grenzen liegen.</li>
+      <li>Eine konkrete Vorstellung vom ersten Schritt, illustriert an Beispielen auf KMU-Level.</li>
+      <li>Eine Gegenposition zur klassischen großen Auslagerungslösung.</li>
+      <li>Eine Einladung, mit einem konkreten Fall im eigenen Haus zu starten.</li>
+    </ol>
+
+    <div class="callout warm" style="margin-top:6mm;">
+      <span class="label">Die zweite, leisere Botschaft</span>
+      <p>Für viele KMU ist CAPA und Troubleshooting der bessere erste Schritt — schon bevor die Designphase ins Spiel kommt. Konkreter Anlass, eng definierte Frage, sofort sichtbarer Mehrwert. Mit dem schärferen CAPA-Fokus der FDA QMSR ein doppelt sinnvoller Hebel. Und was im CAPA an Modellen entsteht, unterstützt jede spätere Designphase nochmal zusätzlich.</p>
+    </div>
+
+    <p style="margin-top:auto; font-size:9pt; color:var(--fg-muted); padding-top:5mm; border-top:1px solid var(--border);">MedTech-KMU sind oft führend in Nischenmärkten. Verzahnen Sie dieses Domänenwissen mit Simulation — intern oder extern — entsteht großer Mehrwert über den Produktlebenszyklus. Vorausgesetzt, das Know-how landet im Haus.</p>
+  </div>
+  <div class="page-footer"><span>Whitepaper · bolts&amp;bytes engineering</span><span class="pf-num">03</span></div>
+</section>
+
+<!-- ============================================================
+     PAGE 4 — Kapitel 1 cover
+============================================================ -->
+<section class="page chapter-cover" data-screen-label="04 Kapitel 1">
+  <div>
+    <span class="ch-num">Kapitel 01</span>
+    <h2 class="ch-title">Worum es geht, und warum gerade jetzt.</h2>
+    <p class="ch-deck">Simulation in der MedTech war lange eine Sache der Großen. Die Rahmenbedingungen haben sich aber geändert — und die Praxis im einzelnen KMU folgt dem Tempo nicht.</p>
+    <div class="ch-bars"><span></span><span></span><span></span></div>
+  </div>
+  <div class="ch-foot">
+    <div><div class="label">Lesezeit</div><div class="val">~ 5 min</div></div>
+    <div><div class="label">Schwerpunkt</div><div class="val">Einordnung &amp; Kontext</div></div>
+    <div><div class="label">Für</div><div class="val">R&amp;D · QM · GF</div></div>
+  </div>
+</section>
+
+<!-- ============================================================
+     PAGE 5 — Kapitel 1 content
+============================================================ -->
+<section class="page" data-screen-label="05 K1 Inhalt">
+  <div class="page-header"><span class="ph-mark"><span class="bar"></span><span class="bar t"></span> Kapitel 01</span><span>Worum es geht, und warum jetzt</span></div>
+  <div class="page-pad">
+
+    <p class="dropcap">Normaler Mittwochmorgen in einem MedTech-Unternehmen. Die Entwicklungsleiterin hat drei Themen auf dem Tisch: ein CAPA aus einer Reklamation, eine Baugruppe mit ausreißender Spezifikationskennzahl, ein Zulassungsprojekt mit Nachweisen, die so noch niemand im Haus geliefert hat. Drei Konstrukteur:innen, keine eigene Simulationsabteilung.</p>
+
+    <p class="claim-line" style="margin: 4mm 0;">Diese Situation ist der Bezugsrahmen dieses Whitepapers.</p>
+
+    <p>Mein Bild: ein KMU unter 250 Personen, wenige Produkte am Markt, eines in Entwicklung, mit MDR im Nacken — ohne eigene Berechnungsabteilung. Nicht das Klasse-III-Großprojekt mit zweistelligem Millionenbudget.</p>
+
+    <h2 class="section-title">Was sich in den letzten Jahren verändert hat</h2>
+    <p>Simulation war lange eine Sache der Großen — eigene Lizenzen, Cluster, Berechnungsteam. Für ein KMU außer Reichweite, finanziell wie organisatorisch.</p>
+
+    <div class="timeline" style="margin-top: 5mm;">
+      <div class="tl-item">
+        <div class="tl-date">2018 → 2024</div>
+        <div class="tl-title">Cloud &amp; Open Source erreichen die Branche</div>
+        <div class="tl-body">SimScale macht Lizenzkosten verbrauchsabhängig. Open-Source-Solver wie FEBio decken biomechanische Fragen ab, für die früher Spezialsoftware notwendig war.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">November 2023</div>
+        <div class="tl-title">FDA Credibility Guidance</div>
+        <div class="tl-body">Klarer Rahmen, was eine Simulation in der Zulassung leisten muss<sup class="fn">[1]</sup>.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">02.02.2026</div>
+        <div class="tl-title">FDA QMSR in Kraft</div>
+        <div class="tl-body">Harmonisiert mit ISO&nbsp;13485:2016. CAPA-Prozesse rücken stärker ins Zentrum der regulatorischen Bewertung<sup class="fn">[2]</sup>.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">2025 → 2026</div>
+        <div class="tl-title">MDR-Revision in Behandlung</div>
+        <div class="tl-body">Das Reformpaket dürfte simulationsbasierte Evidenz („in silico") mittelfristig anschluss­fähiger machen<sup class="fn">[3]</sup>.</div>
+      </div>
+    </div>
+
+    <p style="margin-top:4mm;">Und die Branche redet lauter darüber. <strong>CASE4Med</strong>, ein Projekt der MedicalMountains GmbH, treibt das Thema in den MedTech-Mittelstand. Auf Konferenzen werden Anwendungen gezeigt, die vor fünf Jahren noch Forschungsfolien waren.</p>
+
+    <div class="callout dark"><span class="label">Beobachtung aus der Praxis</span>
+      <p>Was sich nicht im selben Tempo verändert hat, ist die Praxis im einzelnen KMU. Die Werkzeuge sind weiter, die Anwender:innen sind die alten geblieben.</p>
+    </div>
+
+  </div>
+  <div class="page-footer"><span>K01 · Worum es geht, und warum jetzt</span><span class="pf-num">04</span></div>
+</section>
+
+<!-- ============================================================
+     PAGE 6 — Kapitel 1 cont. (zwei Säulen)
+============================================================ -->
+<section class="page" data-screen-label="06 K1 Säulen">
+  <div class="page-header"><span class="ph-mark"><span class="bar"></span><span class="bar t"></span> Kapitel 01</span><span>Zwei Säulen, vier Ergebnisse</span></div>
+  <div class="page-pad">
+
+    <h2 class="section-title">Zwei Säulen, die sich durch dieses Whitepaper ziehen</h2>
+    <p>Wenn in der Branche über Simulation geschrieben wird, steht meistens eine Säule im Mittelpunkt: die <strong>Designphase</strong>, gerne im Kontext einer Klasse-III-Zulassung, mit eindrücklichen Zahlen über vermiedene Prototypenrunden. Diese Säule ist real und hat ihren Platz.</p>
+    <p>Es gibt aber eine zweite Säule, über die deutlich weniger geschrieben wird: <strong>CAPA und Troubleshooting</strong>.</p>
+
+    <div class="pillars">
+      <div class="pillar">
+        <span class="num">SÄULE 01</span>
+        <span class="pill-bar"></span>
+        <span class="meta">Proaktiv · Designphase</span>
+        <h4>Simulation in der Entwicklung</h4>
+        <p>Konzeptfragen klären, Variantenvergleiche, Lebensdauer­abschätzung, Optimierung gegen konkurrierende Ziele. Wertvoll, wenn physische Versuche unverhältnismäßig teuer oder schlicht nicht möglich sind.</p>
+      </div>
+      <div class="pillar">
+        <span class="num">SÄULE 02</span>
+        <span class="pill-bar"></span>
+        <span class="meta">Reaktiv · CAPA · Troubleshooting</span>
+        <h4>Simulation im Bestandsprodukt</h4>
+        <p>Root-Cause-Analyse bei sporadischem Versagen, Wirksamkeitsnachweis von Korrektur­maßnahmen, physikalisch belastbare Argumentation neben dünner Felddatenlage.</p>
+      </div>
+    </div>
+
+    <p>Wenn ein Bestandsprodukt in der Praxis ein Problem zeigt, ist Simulation oft das effektivste Werkzeug. Der Context-of-use ist konkret, der Anlass dokumentiert, die regulatorische Akzeptanz für simulationsgestützte Root-Cause-Analyse grundsätzlich gegeben.</p>
+
+    <p class="claim-line">Für ein KMU ist die zweite Säule oft die einfachere Tür — mit sehr kurzem Weg zum Mehrwert.</p>
+
+    
+
+    <div class="cols-2" style="margin-top:5mm;">
+      <div class="sidebar-note" style="background: var(--bg-sunken); border-color: var(--border);">
+        <div class="hd">Was Sie hier erwarten dürfen</div>
+        <p>Methodische Begriffe werden erklärt, Zahlen mit Quelle und Größenordnung versehen. Wenn ich eine Position beziehe, dann mit der Tür offen für Gegenmeinungen.</p>
+      </div>
+      <div class="sidebar-note" style="border-color: var(--border);">
+        <div class="hd">Was Sie nicht erwarten müssen</div>
+        <p>Keine Liste an Hype-Tools, die in sechs Monaten überholt ist. Kein Roadmap-Vorschlag mit Narrativ über digitale Transformation und KI.</p>
+      </div>
+    </div>
+
+    <p class="pull-quote" style="margin-top:5mm;">„Ich weiß, wo ich anfange."</p>
+
+  </div>
+  <div class="page-footer"><span>K01 · Zwei Säulen, vier Ergebnisse</span><span class="pf-num">05</span></div>
+</section>
+
+<!-- ============================================================
+     PAGE 7 — Kapitel 2 cover
+============================================================ -->
+<section class="page chapter-cover" data-screen-label="07 K2 Cover">
+  <div>
+    <span class="ch-num">Kapitel 02</span>
+    <h2 class="ch-title">Simulation in der MedTech läuft anders.</h2>
+    <p class="ch-deck">Die Werkzeuge sind dieselben wie im Maschinenbau. Was sich unterscheidet, ist die Frage davor und das Dossier danach.</p>
+    <div class="ch-bars"><span></span><span></span><span></span></div>
+  </div>
+  <div class="ch-foot">
+    <div><div class="label">Lesezeit</div><div class="val">~ 6 min</div></div>
+    <div><div class="label">Schwerpunkt</div><div class="val">Regulatorischer Rahmen</div></div>
+    <div><div class="label">Schlüsselbegriffe</div><div class="val">COU · Credibility · V&amp;V 40</div></div>
+  </div>
+</section>
+
+<!-- ============================================================
+     PAGE 8 — Kapitel 2 content (regulatorischer Rahmen)
+============================================================ -->
+<section class="page" data-screen-label="08 K2 Rahmen">
+  <div class="page-header"><span class="ph-mark"><span class="bar"></span><span class="bar t"></span> Kapitel 02</span><span>Der regulatorische Rahmen</span></div>
+  <div class="page-pad">
+
+    <p class="lead">Die Werkzeuge sind dieselben wie im Maschinenbau. Was sich unterscheidet, ist die Frage davor und das Dossier danach.</p>
+    <p>In der MedTech wandert ein Simulationsergebnis fast immer in einen regulatorischen Kontext — eine Risikobewertung nach ISO&nbsp;14971, einen Designverifikationsbericht oder einen CAPA-Wirksamkeitsnachweis. Sobald es da landet, geht es um die <strong>Glaubwürdigkeit</strong> (<em>Credibility</em>) des Modells für genau diese Entscheidung.</p>
+
+    <h2 class="section-title">Der regulatorische Rahmen kompakt</h2>
+
+    <table class="itable">
+      <thead><tr><th style="width:28%">Dokument</th><th style="width:14%">Stand</th><th>Was es regelt</th></tr></thead>
+      <tbody>
+        <tr><td class="doc">MDR 2017/745</td><td class="yr">in Kraft</td><td>Pflicht zur klinischen Bewertung und zum Performance-Nachweis. Simulation als Evidenzbaustein zulässig, wenn Glaubwürdigkeit nachgewiesen ist.<sup class="fn">[3]</sup></td></tr>
+        <tr><td class="doc">FDA QMSR<br><small style="color:var(--fg-muted); font-weight:400; font-family:var(--font-sans);">21 CFR Part 820</small></td><td class="yr">02.02.2026</td><td>Harmonisiert mit ISO&nbsp;13485:2016. Verschiebt CAPA-Prozesse stärker in den regulatorischen Fokus.<sup class="fn">[2]</sup></td></tr>
+        <tr><td class="doc">ISO 13485:2016</td><td class="yr">Standard</td><td>Prozessualer Rahmen für jede Methodik im QM-System — auch für Simulation als Designverifikation oder CAPA-Beleg.</td></tr>
+        <tr><td class="doc">ISO 14971:2019</td><td class="yr">Standard</td><td>Risikomanagement. Simulation, die ein Risiko bewertet, muss in den 14971-Prozess eingebettet sein.</td></tr>
+        <tr><td class="doc">ASME V&amp;V 40-2018</td><td class="yr">Goldstandard</td><td>Glaubwürdigkeitsbewertung von CM&amp;S in der MedTech. Definiert Context of Use, Decision Consequence, Modellrisiko.<sup class="fn">[4]</sup></td></tr>
+        <tr><td class="doc">FDA Credibility Guidance</td><td class="yr">2023</td><td>Konkretisiert für die FDA, wie Modell-Glaubwürdigkeit für Submissions nachgewiesen wird. Logik findet zunehmend Eingang in MDR-Kontexte.<sup class="fn">[1]</sup></td></tr>
+      </tbody>
+    </table>
+
+    
+
+    <h2 class="section-title">Drei zentrale Begriffe aus ASME V&amp;V 40</h2>
+    <div class="cols-3" style="gap:5mm;">
+      <div class="sidebar-note" style="border-top:3px solid var(--azure-radiance); border-radius:0 0 4px 4px;">
+        <div class="hd">Context of Use (COU)</div>
+        <p>Was genau soll das Modell beantworten — und in welcher Entscheidung wird das Ergebnis verwendet?</p>
+      </div>
+      <div class="sidebar-note" style="border-top:3px solid var(--amber); border-radius:0 0 4px 4px;">
+        <div class="hd">Model Risk</div>
+        <p>Wie wahrscheinlich ist es, dass das Modell falsch liegt — und was passiert dann? Steuert die Tiefe von V&amp;V und Unsicherheits­bewertung.</p>
+      </div>
+      <div class="sidebar-note" style="border-top:3px solid var(--bright-turquoise); border-radius:0 0 4px 4px;">
+        <div class="hd">Credibility</div>
+        <p>Vertrauen in die Vorhersage­fähigkeit des Modells im definierten COU. Je höher das Modell-Risiko, desto höher die Anforderungen.</p>
+      </div>
+    </div>
+
+    
+
+  </div>
+  <div class="page-footer"><span>K02 · Der regulatorische Rahmen</span><span class="pf-num">06</span></div>
+</section>
+
+<!-- ============================================================
+     PAGE 9 — Kapitel 2 cont. (Modell ins Dossier)
+============================================================ -->
+<section class="page" data-screen-label="09 K2 Dossier">
+  <div class="page-header"><span class="ph-mark"><span class="bar"></span><span class="bar t"></span> Kapitel 02</span><span>Wenn das Modell ins Dossier wandert</span></div>
+  <div class="page-pad">
+
+    <h2 class="section-title">Was sich für ein Modell ändert, wenn es ins Dossier wandert</h2>
+    <p>Ein Modell, das nur einer internen Designentscheidung dient, darf grob sein. Annahmen, Randbedingungen und Solver-Setup sollten sauber dokumentiert sein, klar — aber niemand verlangt eine formale Validierung gegen physische Versuche, niemand fragt nach einer Unsicherheitsanalyse.</p>
+
+    
+
+    <table class="matrix" style="margin-top:4mm;">
+      <thead><tr><th style="width:32%">Anforderung</th><th>Internes Modell</th><th>Modell im Dossier</th></tr></thead>
+      <tbody>
+        <tr><td class="opt">Annahmen</td><td><span class="pillish muted">Knapp</span> Im Konstruktions-Logbuch, nicht weiter formalisiert.</td><td><span class="pillish">Nachvollziehbar</span> Begründet, dokumentiert, von Außenstehenden prüfbar.</td></tr>
+        <tr><td class="opt">Randbedingungen</td><td>Plausibilitäts­abschätzung reicht.</td><td>Begründet aus Anwendung und Norm; reproduzierbar.</td></tr>
+        <tr><td class="opt">Solver-Setup</td><td>Im Projekt­ordner archiviert.</td><td>Reproduzierbar dokumentiert; Versionsstände nachweisbar.</td></tr>
+        <tr><td class="opt">Validierung</td><td><span class="pillish muted">Optional</span></td><td><span class="pillish warn">Pflicht</span> Gegen physische Daten oder Stand der Wissenschaft.</td></tr>
+        <tr><td class="opt">Unsicherheits­analyse</td><td>Nicht erforderlich.</td><td>Mindestens qualitativ; bei hohem Modell-Risiko quantitativ.</td></tr>
+        <tr><td class="opt">Konsequenz</td><td>Nur intern getragen.</td><td>Hält vor Benannter Stelle, Aufsichtsbehörde oder im Schadensfall vor Gericht stand.</td></tr>
+      </tbody>
+    </table>
+
+    <p class="claim-line" style="margin-top:4mm;">Methodisch sauber und regulatorisch wertvoll sind zwei paar Schuhe.</p>
+    <p>Wer vor dem ersten Mausklick klärt, wofür das Ergebnis später gebraucht wird, baut das Modell einmal richtig.</p>
+
+    <h2 class="section-title">Übertragung aus Nachbarbranchen ist knifflig</h2>
+    <p>FEM und CFD sind in Automotive und Maschinenbau Alltag. Wer mit dieser Erfahrung in eine MedTech-Aufgabe geht, baut technisch ordentliche Modelle — die regulatorische Einbettung folgt aber anderer Logik (COU, Decision Consequence, ISO&nbsp;14971-Patientenrisiko).</p>
+
+    <div class="callout warm">
+      <span class="label">Fallstrick</span>
+      <p>Das Resultat ist nicht selten ein methodisch sauberes Modell, das im MedTech-Kontext regulatorisch wertlos ist. Diese Lücke schließt man, indem Domänenwissen im Haus mit den Simulationsprozessen verzahnt wird.</p>
+    </div>
+
+  </div>
+  <div class="page-footer"><span>K02 · Wenn das Modell ins Dossier wandert</span><span class="pf-num">07</span></div>
+</section>
+
+<!-- ============================================================
+     PAGE 10 — Kapitel 3 cover
+============================================================ -->
+<section class="page chapter-cover" data-screen-label="10 K3 Cover">
+  <div>
+    <span class="ch-num">Kapitel 03</span>
+    <h2 class="ch-title">Wo Simulation in der KMU-Praxis Wert schafft.</h2>
+    <p class="ch-deck">Drei Anwendungsfelder aus meiner Arbeit mit MedTech-KMU. Mit Fallbeispielen aus chirurgischen Instrumenten, Antrieben und Performance-Vergleichen.</p>
+    <div class="ch-bars"><span></span><span></span><span></span></div>
+  </div>
+  <div class="ch-foot">
+    <div><div class="label">Lesezeit</div><div class="val">~ 7 min</div></div>
+    <div><div class="label">Schwerpunkt</div><div class="val">Designphase &amp; Praxis</div></div>
+    <div><div class="label">Fallbeispiele</div><div class="val">3</div></div>
+  </div>
+</section>
+
+<!-- ============================================================
+     PAGE 11 — Kapitel 3 — Anwendungsfeld 1
+============================================================ -->
+<section class="page" data-screen-label="11 K3 Felder 1">
+  <div class="page-header"><span class="ph-mark"><span class="bar"></span><span class="bar t"></span> Kapitel 03</span><span>Drei Anwendungsfelder</span></div>
+  <div class="page-pad">
+
+    <p>Über Simulation in der MedTech wird viel an Beispielen aus der Klasse-III-Welt gesprochen. Spannend zu lesen, aber für ein KMU mit drei Konstrukteur:innen und 100.000-Euro-Entwicklungsbudget weit weg von der täglichen Praxis. Drei Anwendungsfelder, die ich aus der KMU-Arbeit kenne:</p>
+
+    
+
+    <h2 class="section-title">Anwendungsfeld 01 — Designphase: schneller zum besseren Konzept</h2>
+    <p>In der frühen Designphase ist Simulation am wertvollsten, wenn sie eine Konzeptfrage beantwortet, die mit physischen Versuchen unverhältnismäßig teuer (oder schlicht nicht möglich) wäre. Systemverständnis aufbauen, Variantenvergleiche, Auslegung gegen konkurrierende Ziele, Optimierung von Geometrieparametern.</p>
+
+    <div class="case">
+      <span class="case-tag">Fallbeispiel · CFD · Mikroturbine</span>
+      <div class="case-title">Pneumatische Mikroturbine in einem chirurgischen Antriebsinstrument</div>
+      <dl>
+        <dt>Situation</dt><dd>Neues mikrotechnisches, pneumatisch angetriebenes Instrument. Die Turbinengeometrie war noch offen, Leistungsziele ambitioniert, klassische Auslegungs­formeln stießen wegen Größe und Strömungs­verhältnissen an Grenzen.</dd>
+        <dt>Vorgehen</dt><dd>Aufbau eines CFD-Modells von null weg, turbulente Innenströmung. Validierung gegen einen ersten Funktionsmuster, anschließend automatisierte numerische Optimierung über mehrere Geometrie­parameter.</dd>
+        <dt>Ergebnis</dt><dd>Drei Geometrie­varianten gefertigt, davon zwei mit deutlich besserer Leistung als das Ausgangskonzept. Die beste Variante mit <span class="result-num">+15&nbsp;% Wellenleistung</span> im Auslegungspunkt. Ohne CFD wäre der Variantenraum nicht systematisch erschließbar gewesen.</dd>
+      </dl>
+    </div>
+
+    <div class="cols-12" style="margin-top:5mm; gap:6mm;">
+      <div>
+        <div class="fem-heatmap">
+          <span class="caption">CFD · pₜₒₜ Distribution</span>
+          <div class="legend"><span>p min</span><span class="scale"></span><span>p max</span></div>
+        </div>
+        <div class="fig-caption"><strong>Abb. 01</strong> Schematische Visualisierung der Druck­verteilung in der optimierten Turbinenstufe. Platzhalter für die spätere CFD-Aufnahme.</div>
+      </div>
+      <div>
+        <h3 class="sub-title" style="margin-top:0;">Was hier möglich wurde</h3>
+        <p style="font-size:9.5pt;">Variantenraum systematisch durchsuchen. Den Optimierungsalgorithmus für die Geometrie über Nacht laufen lassen, am Vormittag die Pareto-Front diskutieren. Drei Varianten in den Druckguss schicken, statt zwölf.</p>
+        <p class="claim-line" style="font-size:11pt; margin-top:3mm;">Ein Modell mit klar definierter Optimierungs­aufgabe liefert ein Ergebnis, das sofort in die Konstruktion zurückfließt.</p>
+      </div>
+    </div>
+
+  </div>
+  <div class="page-footer"><span>K03 · Anwendungsfeld 01 · Designphase</span><span class="pf-num">08</span></div>
+</section>
+
+<!-- ============================================================
+     PAGE 12 — Kapitel 3 — Anwendungsfeld 2 + 3
+============================================================ -->
+<section class="page" data-screen-label="12 K3 Felder 2-3">
+  <div class="page-header"><span class="ph-mark"><span class="bar"></span><span class="bar t"></span> Kapitel 03</span><span>Auslegung &amp; Vergleichsanalyse</span></div>
+  <div class="page-pad">
+
+    <h2 class="section-title">Anwendungsfeld 02 — Auslegung &amp; Lebensdauer: Prototypenschleifen ersetzen</h2>
+    <p>Wenn jeder Prototyp Wochen kostet, ist Simulation oft der einzige Weg, Varianten zu durchforsten — besonders, wenn Standardmethoden (Wöhler, Ermüdung nach Norm) nicht greifen.</p>
+
+    <div class="case">
+      <span class="case-tag">Fallbeispiel · FEM · Lebensdauer</span>
+      <div class="case-title">Hochleistungs-Mikrogetriebe mit Sonderverzahnung</div>
+      <dl>
+        <dt>Situation</dt><dd>Mikrogetriebe mit nicht-standardisierter Verzahnungsgeometrie; Lebensdauer und Verschleiß aus Literatur nicht abschätzbar. Prototypentests dauern Wochen, mehrere Varianten Monate.</dd>
+        <dt>Vorgehen</dt><dd>Individueller Workflow vom CAD über MATLAB-Skript zur Kinematik-Analyse. Modellbildung für Wärmeentwicklung, Reibung, Verschleiß. Validierung gegen Lebensdauerversuche.</dd>
+        <dt>Ergebnis</dt><dd>Sehr gute Übereinstimmung Modell/Versuch. Toleranzanalysen, Variantenvergleiche und Einbauoptimierung ohne physischen Lauf pro Variante. <span class="result-num">Massive Zeit- und Kostenersparnis</span>, deutlicher Qualitätssprung in der Auslegung.</dd>
+      </dl>
+    </div>
+
+    
+
+    <h2 class="section-title">Anwendungsfeld 03 — Vergleichende Analyse zur Zulassungsvorbereitung</h2>
+    <p>Bei Nachfolge- oder Wettbewerbsprodukten hilft Simulation, gegen Bestand und Wettbewerb zu vergleichen — bevor teure V&amp;V-Läufe starten.</p>
+
+    <div class="case"><span class="case-tag">Fallbeispiel · Comparative Analysis</span><div class="case-title">Vergleich Bestandsprodukt · Wettbewerber · Neuentwicklung</div><p style="font-size:9.5pt; line-height:1.5; margin:0;">KMU entwickelt ein Nachfolgeprodukt zu einem etablierten Eigenprodukt; am Markt existiert ein direkter Wettbewerber. Modelle für alle drei Produkte unter denselben Lastannahmen, Iteration anhand der Modellergebnisse. Ergebnis: Performance-Niveau im <span class="result-num">ersten Funktionsmuster</span>, Vergleichsanalyse fand Eingang in die Technische Dokumentation.</p></div>
+
+    <div class="callout dark"><span class="label">Regulatorischer Ausblick</span><p>Mit der MDR-Revision und der etablierten FDA-Praxis dürften vergleichende, simulationsbasierte Performance-Nachweise mittelfristig in mehr Submissions akzeptiert werden — sofern die Credibility nach ASME&nbsp;V&amp;V&nbsp;40 sauber dokumentiert ist<sup class="fn">[4]</sup>.</p></div>
+
+  </div>
+  <div class="page-footer"><span>K03 · Anwendungsfelder 02–03</span><span class="pf-num">09</span></div>
+</section>
+
+<!-- ============================================================
+     PAGE 13 — K3 Schlussabschnitt + CAPA Bridge
+============================================================ -->
+<section class="page" data-screen-label="13 K3 CAPA Brücke">
+  <div class="page-header"><span class="ph-mark"><span class="bar"></span><span class="bar t"></span> Kapitel 03</span><span>Doppelnutzung &amp; Gemeinsamkeiten</span></div>
+  <div class="page-pad">
+
+    <h2 class="section-title">Simulationsmodelle als CAPA-Werkzeug</h2>
+    <p>Diese drei Anwendungsfelder gehören zur Designphase, also zur ersten Säule. Es ist aber nicht ungewöhnlich, dass ein in der Entwicklung aufgebautes Modell später zum CAPA-Werkzeug wird.</p>
+
+    <div class="case" style="border-left-color: var(--amber);">
+      <span class="case-tag" style="background: var(--amber-100); color:#8a6500;">Beispiel · Doppelnutzung · Dental</span>
+      <div class="case-title">Sprayclip — vom Designmodell zum CAPA-Beleg</div>
+      <p style="font-size:9.5pt; line-height:1.5; margin:0;">Kunststoffclip, der einen Sprayschlauch hält, brach sporadisch nach längerem Einsatz. Im Feld zeigte sich Materialalterung durch Thermodesinfektion. Das vorhandene FE-Modell wurde um die gealterten Materialdaten erweitert — danach erklärten sich die Brüche.</p>
+    </div>
+
+    <p>Solche Doppelnutzungen sind effizient. Saubere Modelle aus der Designphase ersparen den Reset auf null im CAPA-Fall.</p>
+
+    <h2 class="section-title">Was diese drei Felder gemeinsam haben</h2>
+    <ul class="bullets"><li>Je klarer der Context of Use definiert ist, desto wirkungsvoller die Simulation.</li><li>Validierung gegen physische Daten oder State-of-the-Art-Vergleich. Ohne Validierung nur Hypothese.</li><li>Ein dokumentiertes Ergebnis, das in Konstruktion oder Dossier zurückfließt.</li></ul>
+
+    <div class="barchart">
+      <div style="font-family:var(--font-mono); font-size:8pt; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--fg-muted); margin-bottom:2mm;">Wann sich Simulation besonders lohnt</div>
+      <div class="row"><span class="lbl">Bauteil über mehrere Generationen wiederkehrend</span><span class="bar"><span style="width:92%"></span></span><span class="val">hoch</span></div>
+      <div class="row"><span class="lbl">Lebensdaueranforderung, Versuche dauern Wochen</span><span class="bar"><span style="width:88%"></span></span><span class="val">hoch</span></div>
+      <div class="row"><span class="lbl">Konzeptraum mit vielen Varianten</span><span class="bar"><span style="width:80%"></span></span><span class="val">hoch</span></div>
+      <div class="row"><span class="lbl">Vergleich zu Bestands- oder Wettbewerbs­produkt</span><span class="bar"><span style="width:74%"></span></span><span class="val">mittel</span></div>
+      <div class="row"><span class="lbl">Einmalige Auslegungsfrage am Einzelteil</span><span class="bar"><span style="width:38%"></span></span><span class="val">niedrig</span></div>
+    </div>
+
+    
+
+    <div class="callout warm"><span class="label">Übergang zur zweiten Säule</span>
+      <p>Diese drei Felder gehören zur Designphase. Mindestens genauso wertvoll für ein KMU ist die andere Tür — CAPA und Troubleshooting. Darum geht es im nächsten Kapitel.</p>
+    </div>
+
+  </div>
+  <div class="page-footer"><span>K03 · Doppelnutzung &amp; Gemeinsamkeiten</span><span class="pf-num">10</span></div>
+</section>
+
+<!-- ============================================================
+     PAGE 14 — K4 Cover
+============================================================ -->
+<section class="page chapter-cover" data-screen-label="14 K4 Cover">
+  <div>
+    <span class="ch-num">Kapitel 04</span>
+    <h2 class="ch-title">Die zweite Säule: CAPA und Troubleshooting.</h2>
+    <p class="ch-deck">Wenn Simulation als Werkzeug an Bestandsprodukten eingesetzt wird, ist sie für KMU oft der schnellere Weg zum spürbaren Mehrwert.</p>
+    <div class="ch-bars"><span></span><span></span><span></span></div>
+  </div>
+  <div class="ch-foot">
+    <div><div class="label">Lesezeit</div><div class="val">~ 7 min</div></div>
+    <div><div class="label">Schwerpunkt</div><div class="val">Bestandsprodukte · Reklamation</div></div>
+    <div><div class="label">Fallbeispiele</div><div class="val">3</div></div>
+  </div>
+</section>
+
+<!-- ============================================================
+     PAGE 15 — K4 — Worum es geht + Vorteile
+============================================================ -->
+<section class="page" data-screen-label="15 K4 Vorteile">
+  <div class="page-header"><span class="ph-mark"><span class="bar"></span><span class="bar t"></span> Kapitel 04</span><span>Warum CAPA dankbar ist</span></div>
+  <div class="page-pad">
+
+    <p class="lead">Wenn in der Branche über Simulation geschrieben wird, ist fast immer die Designphase gemeint. Über die zweite Säule wird seltener geschrieben — obwohl sie in meiner Praxis für viele KMU der schnellere Weg zum Mehrwert ist.</p>
+
+    <h2 class="section-title">Worum es bei CAPA in der Praxis geht</h2>
+    <p>CAPA steht für <em>Corrective and Preventive Action</em>. Im QM-Sprech ein Prozess nach ISO&nbsp;13485 und FDA QMSR, mit klaren Schritten von der Problemerfassung über die Root-Cause-Analyse bis zur Wirksamkeits­bewertung.</p>
+
+    <p>Der Ingenieur:innenalltag sieht aber oft anders aus: Eine Reklamationshäufung, die sich nicht mehr wegdiskutieren lässt, vielleicht eine Field Safety Notice in Vorbereitung. Jemand muss herausfinden, warum ein Produkt im Feld anders versagt als die Designverifikation vermuten ließ. Und jemand muss belegen, dass die geplante Korrekturmaßnahme das Problem tatsächlich löst — am besten parallel und unter dürftiger Datenlage von Markt- und Anwenderseite.</p>
+
+    <p class="claim-line">Genau hier ist Simulation oft das effektivste Werkzeug, das zur Verfügung steht.</p>
+
+    <h2 class="section-title">Drei Gründe, warum CAPA für Simulation dankbar ist</h2>
+    <div class="buckets">
+      <div class="bucket">
+        <span class="stage">Vorteil 01</span>
+        <h4>COU schreibt sich von selbst</h4>
+        <ul>
+          <li>Dokumentierter Anlass aus dem Feld</li>
+          <li>Konkretes Versagensbild</li>
+          <li>Klar abgegrenzte Frage</li>
+          <li>Kein Strategie-Workshop nötig</li>
+        </ul>
+      </div>
+      <div class="bucket">
+        <span class="stage">Vorteil 02</span>
+        <h4>Decision Consequence ist überschaubar</h4>
+        <ul>
+          <li>Parallel läuft physische Verifikation</li>
+          <li>Simulation trägt nicht allein die Entscheidung</li>
+          <li>Schafft Systemverständnis und grenzt ein</li>
+          <li>Anforderungen an Credibility realistisch</li>
+        </ul>
+      </div>
+      <div class="bucket">
+        <span class="stage">Vorteil 03</span>
+        <h4>Regulatorisch grundsätzlich akzeptiert</h4>
+        <ul>
+          <li>Etabliertes Mittel in 13485-Audits</li>
+          <li>Akzeptiert in FDA-Inspektionen</li>
+          <li>Geringere Validierungstiefe als Zulassungsmodelle</li>
+          <li>FDA QMSR 2026 stärkt CAPA-Fokus<sup class="fn">[2]</sup></li>
+        </ul>
+      </div>
+    </div>
+
+    <p>„Warum bricht dieser Clip nach 200 Aufbereitungs­zyklen?" ist eine andere Qualität von Frage als „welche Geometrie ist die beste für das nächste Produkt?". Niemand fordert für eine Root-Cause-FEM dieselbe Validierungstiefe wie für ein Modell, das eine Zulassung trägt.</p>
+
+  </div>
+  <div class="page-footer"><span>K04 · Warum CAPA dankbar ist</span><span class="pf-num">11</span></div>
+</section>
+
+<!-- ============================================================
+     PAGE 16 — K4 — Drei Beispiele
+============================================================ -->
+<section class="page" data-screen-label="16 K4 Beispiele">
+  <div class="page-header"><span class="ph-mark"><span class="bar"></span><span class="bar t"></span> Kapitel 04</span><span>Drei Fallbeispiele</span></div>
+  <div class="page-pad">
+
+    <style>section[data-screen-label="16 K4 Beispiele"] .case{margin-top:3mm;padding:3mm 4mm}section[data-screen-label="16 K4 Beispiele"] dl{margin:1mm 0 0}section[data-screen-label="16 K4 Beispiele"] dd{margin-bottom:1.5mm}</style><h2 class="section-title" style="margin-top:0; margin-bottom:3mm;">Wo simulationsgestütztes Troubleshooting konkret hilft</h2>
+
+    <div class="case">
+      <span class="case-tag">Fallbeispiel 01 · Neurochirurgie</span>
+      <div class="case-title">Rotierendes chirurgisches Antriebsinstrument</div>
+      <dl>
+        <dt>Situation</dt><dd>KMU mit rotierendem Werkzeug. Sporadische Ausfälle ohne reproduzierbares Muster, keine Simulationskompetenz im Haus.</dd>
+        <dt>Vorgehen</dt><dd>Paralleles Abtesten von Hypothesen in Simulation und Versuch. Einfaches Startmodell, schrittweise nur die nötigen Effekte ergänzt.</dd>
+        <dt>Ergebnis</dt><dd><span class="result-num">Quick Fix sofort umgesetzt</span> (Schmiermittel). Konstruktive Lösung am FE-Modell dimensioniert. CAPA hielt vor Benannter Stelle stand.</dd>
+      </dl>
+    </div>
+
+    <div class="case">
+      <span class="case-tag">Fallbeispiel 02 · Thermisches Risiko</span>
+      <div class="case-title">Elektrisch angetriebenes Instrument · Wärmeübergang an Weichgewebe</div>
+      <dl>
+        <dt>Situation</dt><dd>Unbeabsichtigtes Schließen einer Kupplung in ungünstigen Positionen durch Weichgewebedruck. Wärmeentwicklung; Auswirkung auf Gewebe vorab nicht bekannt.</dd>
+        <dt>Vorgehen</dt><dd>Gekoppelte Simulation. Frage: ab wann wird die Schwelle <span class="result-num">40&nbsp;°C</span> erreicht? Drei Varianten zur Validierung ausgewählt.</dd>
+        <dt>Ergebnis</dt><dd>Beste Variante umgesetzt. Thermisches Risikopotenzial quantitativ auf akzeptables Niveau gebracht. CAPA geschlossen.</dd>
+      </dl>
+    </div>
+
+    <div class="case">
+      <span class="case-tag">Fallbeispiel 03 · Dental</span>
+      <div class="case-title">Sprayclip-Brüche durch Materialalterung</div>
+      <dl>
+        <dt>Situation</dt><dd>Kunststoffclip hält Sprayschlauch; sporadische Brüche im Feld.</dd>
+        <dt>Vorgehen</dt><dd>Worst-Case beim Ab-/Aufstecken simuliert. Alterungsversuche im Labor, Rückführung ins FE-Materialmodell.</dd>
+        <dt>Ergebnis</dt><dd>Mit gealtertem Material wird die Belastungsgrenze erreicht; Versprödung erklärt die Brüche <span class="result-num">quantitativ</span>. Maßnahmen gegen das gealterte Modell bewertet.</dd>
+      </dl>
+    </div>
+
+  </div>
+  <div class="page-footer"><span>K04 · Drei Fallbeispiele</span><span class="pf-num">12</span></div>
+</section>
+
+<!-- ============================================================
+     PAGE 17 — K4 — Wirksamkeitsnachweis + Verbindung
+============================================================ -->
+<section class="page" data-screen-label="17 K4 Wirksamkeit">
+  <div class="page-header"><span class="ph-mark"><span class="bar"></span><span class="bar t"></span> Kapitel 04</span><span>Wirksamkeitsnachweis</span></div>
+  <div class="page-pad">
+
+    <h2 class="section-title">Wirksamkeitsnachweis als unterschätzter Hebel</h2>
+    <p>Der CAPA-Prozess endet nicht bei der Korrekturmaßnahme. Er verlangt einen <strong>Wirksamkeitsnachweis</strong> — einen Beleg, dass die Maßnahme das Problem behoben hat und kein neues schafft.</p>
+    <p>In der Praxis wird oft anhand von wenig beobachteten Reklamationen die „Wirksamkeit" erklärt, weil eine belastbare physikalische Argumentation fehlt.</p>
+
+    <p>Hier kann Simulation viel beitragen. Reproduziert das Modell den Fehler quantitativ, ist der Modellvergleich vor/nach Korrekturmaßnahme ein nachvollziehbarer Wirksamkeitsbeleg — als physikalische Begründung neben der Felddatenbeobachtung.</p>
+    <p class="claim-line">Das hält im Audit besser stand als reine Statistik aus wenigen Monaten Marktbeobachtung.</p>
+
+    <h2 class="section-title">Was das für ein KMU bedeutet</h2>
+    <p>Für ein KMU ohne Simulation im Standardrepertoire ist CAPA oft der bessere Einstieg. Typisches Muster:</p>
+
+    <div class="steps" style="margin-top:4mm;">
+      <div class="step"><span class="stage">Schritt 01</span><h4>CAPA-Fall als Anlass</h4><span class="dur">3–5 Tage</span><p>Einstieg in die Welt der Simulation an einem konkreten Problem. Erstes Modell der betroffenen Baugruppe.</p></div>
+      <div class="step"><span class="stage">Schritt 02</span><h4>Modell überlebt den Fall</h4><span class="dur">Folgemonate</span><p>Wird in der nächsten Produktgeneration zur Designgrundlage. Anpassung an neue Lastfälle.</p></div>
+      <div class="step"><span class="stage">Schritt 03</span><h4>Routinewerkzeug</h4><span class="dur">1–2 Jahre</span><p>Im Haus etabliert. Bei jedem neuen CAPA und jeder Variantenfrage greifbar.</p></div>
+    </div>
+
+    
+
+    <p class="claim-line" style="margin-top:5mm;">So einfach wie möglich, so komplex wie nötig.</p>
+
+    <h2 class="section-title">Was die Säulen trennt — und was sie verbindet</h2>
+    <p>Erste Säule proaktiv, zweite reaktiv — der offensichtliche Unterschied. Methodisch näher beieinander, als es scheint: klare Frage, passend tiefes Modell, dokumentierte Antwort.</p>
+
+    <div class="callout dark"><span class="label">Die ökonomische Pointe</span><p>Ein Modell, das einmal gut gebaut wurde, hat über seine ursprüngliche Frage hinaus oft jahrelangen Nutzen. In der Designphase gebaut, im CAPA-Fall verwendet, in der nächsten Generation weiterentwickelt. Diese Wiederverwendbarkeit ist einer der größten Hebel für ein KMU.</p></div>
+
+  </div>
+  <div class="page-footer"><span>K04 · Wirksamkeitsnachweis &amp; Bezug zur Säule&nbsp;01</span><span class="pf-num">13</span></div>
+</section>
+
+<!-- ============================================================
+     PAGE 18 — K5 Cover
+============================================================ -->
+<section class="page chapter-cover" data-screen-label="18 K5 Cover">
+  <div>
+    <span class="ch-num">Kapitel 05</span>
+    <h2 class="ch-title">Typische Fehler beim Einstieg.</h2>
+    <p class="ch-deck">Fünf Stolperfallen, die ich in fast jedem Projekt sehe — und die sich mit etwas Disziplin sehr leicht vermeiden lassen.</p>
+    <div class="ch-bars"><span></span><span></span><span></span></div>
+  </div>
+  <div class="ch-foot">
+    <div><div class="label">Lesezeit</div><div class="val">~ 5 min</div></div>
+    <div><div class="label">Schwerpunkt</div><div class="val">Methodische Hygiene</div></div>
+    <div><div class="label">Stolperfallen</div><div class="val">5</div></div>
+  </div>
+</section>
+
+<!-- ============================================================
+     PAGE 19 — K5 — Stolperfallen 1-3
+============================================================ -->
+<section class="page" data-screen-label="19 K5 Fehler 1-3" style="--ph:0;"><style>section[data-screen-label="19 K5 Fehler 1-3"] .stolperfalle,section[data-screen-label="19 K5 Fehler 1-3"] .fehler{margin-top:3mm}section[data-screen-label="19 K5 Fehler 1-3"] p{margin-top:2mm;margin-bottom:2mm}</style>
+  <div class="page-header"><span class="ph-mark"><span class="bar"></span><span class="bar t"></span> Kapitel 05</span><span>Stolperfallen 01–03</span></div>
+  <div class="page-pad">
+
+    <p>Fünf Stolperfallen, die ich am häufigsten sehe. Keine ist neu — und trotzdem in fast jedem Projekt zu finden.</p>
+
+    <h3 class="sub-title" style="font-size: 13pt; color: var(--azure-radiance); margin-top: 4mm;">01 · Falscher Context of Use</h3>
+    <p>Der häufigste Fehler — und der, der am schwersten im Vorhinein zu erkennen ist. Ein Modell wird gebaut, das Ergebnis sieht sauber aus, und trotzdem beantwortet das Ganze am Ende nicht das eigentliche Problem.</p>
+    <p>Beispiel: Ein Instrument mit kraftschlüssiger Werkzeugaufnahme verliert sporadisch den Halt. Erster Reflex: statische Haltekraft optimieren — Zahlen plausibel, Prüfstand passt, Feldproblem bleibt. Eigentliche Frage war nicht die statische Haltekraft, sondern warum sie unter Fliehkraft und Lastwechsel kurzzeitig einbricht. Zwei Fragen, zwei verschiedene Modelle.</p>
+    <div class="tip"><span class="label">TIPP</span>Die zu testende Hypothese in einem Satz formulieren. Wenn die Hypothese nicht in einen Satz passt, ist die Wahrscheinlichkeit groß, dass das eigentliche Problem noch nicht verstanden ist.</div>
+
+    <h3 class="sub-title" style="font-size: 13pt; color: var(--azure-radiance); margin-top: 4mm;">02 · Zu viel</h3>
+    <p>Der Klassiker. Die Zeit drängt, hat man ja eh schon so ähnlich gemacht. Also wird versucht, die gesamte physikalische Realität auf einmal abzubilden: Kontakt, nichtlineares Material, thermische Kopplung, alles im ersten Modell. Das Ergebnis ist ein Modell, dessen Einflussfaktoren niemand interpretieren kann und das nach drei Wochen in der Schublade landet.</p>
+    <p>Schade, weil es den Eindruck verfestigt, Simulation sei „für unsere Art von Produkt unbrauchbar".</p>
+    <div class="tip"><span class="label">TIPP</span>So einfach wie möglich, so komplex wie nötig. Ein einfaches Modell, dessen Grenzen Sie verstehen, ist mehr wert als ein komplexes, dessen Verhalten Sie nur noch beobachten.</div>
+
+    <h3 class="sub-title" style="font-size: 13pt; color: var(--azure-radiance); margin-top: 4mm;">03 · Keine oder zu späte Validierung</h3>
+    <p>Ein Modell, das nie mit realen Daten verglichen wurde, ist gut für Marketingunterlagen, aber nicht für die Entwicklung. Ohne Validierungs­anker ist keine Credibility-Aussage möglich, und damit geht der Wert des Modells gegen Null<sup class="fn">[4]</sup>.</p>
+    <p>Validierung heißt nicht immer eigener Prüfstand. Oft reichen Literaturwerte, bestehende Messungen, Vergleiche mit Bestandsprodukten oder Felddaten. Entscheidend ist, dass der Abgleich überhaupt stattfindet.</p>
+    <div class="tip"><span class="label">TIPP</span>Den Validierungs­schritt schon in der Modellierungs­phase mitplanen: Was vergleiche ich wogegen, und in welcher Toleranz gilt das Modell als bestätigt?</div>
+
+  </div>
+  <div class="page-footer"><span>K05 · Stolperfallen 01–03</span><span class="pf-num">14</span></div>
+</section>
+
+<!-- ============================================================
+     PAGE 20 — K5 — Stolperfallen 4-5 + Synthese
+============================================================ -->
+<section class="page" data-screen-label="20 K5 Fehler 4-5">
+  <div class="page-header"><span class="ph-mark"><span class="bar"></span><span class="bar t"></span> Kapitel 05</span><span>Stolperfallen 04–05</span></div>
+  <div class="page-pad">
+
+    <h3 class="sub-title" style="font-size: 13pt; color: var(--azure-radiance); margin-top: 0;">04 · Trennung zwischen Konstruktion und Simulation</h3>
+    <p>Unabhängig davon, ob die Simulation intern erbracht wird oder extern eingekauft: Simulation und Entwicklung liegen in aller Regel bei unterschiedlichen Personen. Zu Beginn gibt es ein Briefing, und die Versuchung ist groß, den/die Entwickler:in erst dann wieder einzubinden, wenn man hochwertig aussehende Ergebnisse vorzuweisen hat.</p>
+    <p class="claim-line" style="margin: 3mm 0;">Zu 99&nbsp;% läuft man damit in Fehlerbild 01 oder 02.</p>
+    <div class="tip"><span class="label">TIPP</span>Engmaschige, vollkommen transparente Reviews zu fixen Terminen, egal wie der Modellierungs­stand ist. Lastannahmen vom Anfang sind meistens nicht die richtigen — und das wird nur in gemeinsamer Diskussion mit dem Kunden besser.</div>
+
+    <h3 class="sub-title" style="font-size: 13pt; color: var(--azure-radiance); margin-top: 6mm;">05 · Ergebnisse, die niemand außerhalb der Berechnung versteht</h3>
+    <p>Eine Simulation, deren Ergebnis nur die berechnende Person interpretieren kann, hat im KMU keinen Wert. Sie beeinflusst keine Konstruktions­entscheidung und wandert in kein CAPA-Dossier.</p>
+    <p>Die Bringschuld liegt klar bei der Simulation. Die Modellierung muss so dokumentiert sein, dass eine Konstrukteurin oder ein QM-Verantwortlicher das Ergebnis lesen, prüfen und zitieren kann. Gelingt das nicht, landet das PDF in der Schublade — die Arbeit war umsonst.</p>
+    <div class="tip"><span class="label">TIPP</span>Ein klar definierter Context of Use hilft auch dann, wenn die Simulation nie regulatorisch verwendet wird. Er zwingt zur Verständlichkeit.</div>
+
+    <h2 class="section-title">Was diese fünf Punkte verbindet</h2>
+    <p>Vier von fünf Stolperfallen sind <strong>Schnittstellenprobleme</strong>, keine technischen Probleme. Wer die Schnittstellen sauber gestaltet, kommt mit einem einfachen Werkzeugkasten überraschend weit.</p>
+
+    <div class="cols-2" style="margin-top:5mm; gap:5mm;">
+      <div class="sidebar-note" style="border-left:3px solid var(--azure-radiance); border-top:none; border-radius:0 4px 4px 0;">
+        <div class="hd">Schnittstellen-Hygiene</div>
+        <p>Hypothese in einem Satz · klar definierter COU · enge Reviews · gemeinsame Lastannahmen · verständliche Dokumentation.</p>
+      </div>
+      <div class="sidebar-note" style="border-left:3px solid var(--amber); border-top:none; border-radius:0 4px 4px 0;">
+        <div class="hd">Methodische Hygiene</div>
+        <p>So einfach wie möglich · Validierung von Anfang an mitgeplant · Modell, das man interpretieren kann · ehrliche Grenzen.</p>
+      </div>
+    </div>
+
+    <p class="pull-quote">Die richtige Frage ist wichtiger als das schönste Modell.</p>
+
+    <p>Im nächsten Kapitel folgt der konkrete Einstiegspfad. Drei Schritte, die in einem KMU realistisch in Wochen funktionieren — nicht in Monaten.</p>
+
+  </div>
+  <div class="page-footer"><span>K05 · Stolperfallen 04–05 &amp; Synthese</span><span class="pf-num">15</span></div>
+</section>
+
+<!-- ============================================================
+     PAGE 21 — K6 Cover
+============================================================ -->
+<section class="page chapter-cover" data-screen-label="21 K6 Cover">
+  <div>
+    <span class="ch-num">Kapitel 06</span>
+    <h2 class="ch-title">Wie ein KMU realistisch einsteigt.</h2>
+    <p class="ch-deck">Drei Stufen, die in der Praxis funktionieren. Werkzeuge, die KMU-fit sind. Eine Schnellstart-Checkliste, die am Mittwochnachmittag anfängt.</p>
+    <div class="ch-bars"><span></span><span></span><span></span></div>
+  </div>
+  <div class="ch-foot">
+    <div><div class="label">Lesezeit</div><div class="val">~ 6 min</div></div>
+    <div><div class="label">Schwerpunkt</div><div class="val">Einstiegspfad</div></div>
+    <div><div class="label">Stufen</div><div class="val">3</div></div>
+  </div>
+</section>
+
+<!-- ============================================================
+     PAGE 22 — K6 — Drei Stufen + Werkzeuge
+============================================================ -->
+<section class="page" data-screen-final="22 K6 Stufen">
+  <div class="page-header"><span class="ph-mark"><span class="bar"></span><span class="bar t"></span> Kapitel 06</span><span>Drei Stufen · Werkzeugwahl</span></div>
+  <div class="page-pad">
+
+    <h2 class="section-title">Drei Stufen, die in der Praxis funktionieren</h2>
+
+    <div class="steps">
+      <div class="step"><span class="stage">Stufe 01</span><h4>Quick Check</h4><span class="dur">3–5 Tage</span><p>Eine konkrete Frage, ein einfaches Modell, ein dokumentiertes Ergebnis. Oft an einem CAPA-Fall oder einer akuten Designfrage.</p></div>
+      <div class="step"><span class="stage">Stufe 02</span><h4>Gezielte Vertiefung</h4><span class="dur">2–4 Wochen</span><p>Eine Folgefrage aus dem Quick Check. Toleranzanalyse, Lebensdauer­thema, Variantenvergleich. Ergebnis ist oft schon dossier­fähig.</p></div>
+      <div class="step"><span class="stage">Stufe 03</span><h4>Schrittweise Integration</h4><span class="dur">12+ Monate</span><p>Modell lebt weiter, wird wiederverwendet. Werkzeug Stück für Stück internalisiert: erste eigene Modelle, später eigene Lizenz, langfristig vielleicht eine Stelle.</p></div>
+    </div>
+
+    <p class="claim-line" style="margin-top:5mm;">Erst Mehrwert erzeugen, dann Strukturen aufbauen, die diesen Mehrwert heben — und alles andere weglassen.</p>
+
+    <h2 class="section-title">Werkzeuge, die KMU-fit sind</h2>
+    <p>Vor zehn Jahren war Simulationssoftware ein Investitionsgut mit fünfstelligen Jahres­lizenzen und einer Lernkurve, die ohne dedizierte Person nicht zu bewältigen war. Heute sieht das anders aus.</p>
+
+    <table class="itable">
+      <thead><tr><th style="width:22%">Werkzeug</th><th style="width:24%">Charakter</th><th>Stärke für KMU</th></tr></thead>
+      <tbody>
+        <tr><td class="doc">SimScale</td><td>Cloud-basiert, nutzungs­abhängig</td><td>Geringste Einstiegshürde, keine lokale Hardware. Gut für punktuelle Auslastung.</td></tr>
+        <tr><td class="doc">FEBio</td><td>Open Source, Biomechanik</td><td>Deckt biomechanische Fragen ab, für die früher Spezialsoftware nötig war.</td></tr>
+        <tr><td class="doc">ANSYS Workbench</td><td>Klassisch kommerziell</td><td>Tiefe und Breite, wenn ein langfristiger Werkzeugaufbau geplant ist.</td></tr>
+        <tr><td class="doc">SolidWorks · onshape</td><td>CAD-Werkzeuge</td><td>Modellaufbereitung, Schnittstelle zur Simulation. Häufig schon im Haus.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="callout warm"><span class="label">Welches Tool passt?</span>
+      <p>Wie die Juristen sagen: „Es kommt drauf an." Anwendungsfeld, internes Vorwissen, Produktlandschaft entscheiden. Bei der Auswahl unterstütze ich gerne, ohne Bindung an einen Anbieter.</p>
+    </div>
+
+  </div>
+  <div class="page-footer"><span>K06 · Drei Stufen &amp; Werkzeugwahl</span><span class="pf-num">16</span></div>
+</section>
+
+<!-- ============================================================
+     PAGE 23 — K6 — Drei Wege + Checkliste + CTA
+============================================================ -->
+<section class="page" data-screen-label="23 K6 Wege CTA">
+  <div class="page-header"><span class="ph-mark"><span class="bar"></span><span class="bar t"></span> Kapitel 06</span><span>Wege &amp; erster Schritt</span></div>
+  <div class="page-pad">
+
+    <h2 class="section-title">Drei Wege, wie ein KMU an Simulationskompetenz kommt</h2>
+
+    <table class="matrix">
+      <thead><tr><th style="width:24%">Weg</th><th style="width:32%">Passt, wenn …</th><th>Was Sie bekommen</th></tr></thead>
+      <tbody>
+        <tr><td class="opt">Großer Komplettanbieter</td><td>Einmalige Projekte, Komplettpakete bis zur Zulassung, geringer interner Aufwand priorisiert.</td><td><span class="pillish">All-in-one</span> Externe Engineering-Häuser mit eigener Simulationsabteilung. Wenig internes Know-how.</td></tr>
+        <tr><td class="opt">Spezialisierter Begleiter</td><td>Eigene Konstruktions­kompetenz und Domänenwissen vorhanden, individuelle Lösungen mit internem Know-how-Aufbau gewünscht.</td><td><span class="pillish">Sparring</span> Punktuelles Andocken, geringes Risiko, methodische Befähigung interner Personen.</td></tr>
+        <tr><td class="opt">Eigene Stelle</td><td>Produktbreite und Frequenz so groß, dass eine Vollzeitstelle gut ausgelastet ist; Aufbauhorizont 2–3 Jahre.</td><td><span class="pillish warn">Internalisierung</span> Eigene Abteilung. Hard- und Softwareinvest dauerhaft, plus Fortbildungen.</td></tr>
+      </tbody>
+    </table>
+
+    
+
+    <h2 class="section-title">Schnellstart-Checkliste — was am Mittwochnachmittag anfängt</h2>
+    
+
+    <ol class="numbered" style="margin-top:3mm;">
+      <li><strong>Aktuellen Fall identifizieren.</strong> Eine Reklamation, ein offenes Auslegungs­thema, ein CAPA mit unklarer Ursache, eine Konzeptfrage zu einem Bauteil aus dem Bestandsprodukt.</li>
+      <li><strong>Hypothese in einem Satz formulieren.</strong> „Ich vermute, dass X versagt, weil Y." Wenn der Satz nicht in eine Zeile passt, ist das eigentliche Problem noch nicht klar.</li>
+      <li><strong>Context of Use einkochen.</strong> Welche Frage soll das Modell beantworten — und wofür wird das Ergebnis verwendet (interne Designentscheidung, CAPA-Beleg, Dossier-Baustein)?</li>
+      <li><strong>Verfügbare Daten zusammenstellen.</strong> CAD, Lasten, Material­daten, vorhandene Versuchs- oder Felddaten zum Validieren.</li>
+      <li><strong>Externen Sparringspartner kontaktieren</strong> oder einen Quick Check an einem konkreten Fall anfragen.</li>
+    </ol>
+
+    
+
+    <div class="cta-strip" style="margin-top:6mm;">
+      <div>
+        <h3>Sie brauchen keinen Masterplan, um anzufangen.</h3>
+        <p>Kostenloses Erstgespräch · Kleinprojekt 3–5 Tage · konkretes Ergebnis am Ende.</p>
+      </div>
+      <div class="cta-btn">christoph@boltsbytes.com&nbsp;→</div>
+    </div>
+
+  </div>
+  <div class="page-footer"><span>K06 · Wege &amp; erster Schritt</span><span class="pf-num">17</span></div>
+</section>
+
+<!-- ============================================================
+     PAGE 24 — K7 Cover
+============================================================ -->
+<section class="page chapter-cover" data-screen-label="24 K7 Cover">
+  <div>
+    <span class="ch-num">Kapitel 07</span>
+    <h2 class="ch-title">Was in zwei bis vier Jahren auf Sie zukommt.</h2>
+    <p class="ch-deck">Drei Schubladen helfen beim Sortieren: was heute schon Realität ist, was im Kommen ist, und was noch Forschung und PR ist.</p>
+    <div class="ch-bars"><span></span><span></span><span></span></div>
+  </div>
+  <div class="ch-foot">
+    <div><div class="label">Lesezeit</div><div class="val">~ 5 min</div></div>
+    <div><div class="label">Schwerpunkt</div><div class="val">Ausblick</div></div>
+    <div><div class="label">Schubladen</div><div class="val">3</div></div>
+  </div>
+</section>
+
+<!-- ============================================================
+     PAGE 25 — K7 — Drei Schubladen
+============================================================ -->
+<section class="page" data-screen-label="25 K7 Schubladen">
+  <div class="page-header"><span class="ph-mark"><span class="bar"></span><span class="bar t"></span> Kapitel 07</span><span>Drei Schubladen</span></div>
+  <div class="page-pad">
+
+    <p class="lead">Über Simulation in der MedTech werden Sie in den nächsten Jahren viel hören. Vieles davon wird die Konferenzfolien nie verlassen, einiges wird in der Regulatorik landen, manches im KMU-Alltag ankommen. Drei Schubladen helfen beim Sortieren.</p>
+
+    <div class="buckets" style="margin-top:6mm;">
+      <div class="bucket">
+        <span class="stage">Schublade 01</span>
+        <h4>Heute schon Realität</h4>
+        <ul>
+          <li>FEM &amp; CFD in der Designphase</li>
+          <li>Cloud-basierte Plattformen</li>
+          <li>Simulationsgestütztes CAPA</li>
+          <li>Modelle als Designverifikation</li>
+          <li>Lebensdauer, Toleranz, Optimierung</li>
+        </ul>
+      </div>
+      <div class="bucket">
+        <span class="stage">Schublade 02</span>
+        <h4>Im Kommen</h4>
+        <ul>
+          <li>Simulationsbasierte Evidenz in der MDR<sup class="fn">[3]</sup></li>
+          <li>In Silico Clinical Trials (ISCT)</li>
+          <li>Fusion KI &amp; CM&amp;S (physics-AI)</li>
+          <li>Surrogate-Modelle aus validierten FE-Modellen</li>
+        </ul>
+      </div>
+      <div class="bucket">
+        <span class="stage">Schublade 03</span>
+        <h4>Noch Forschung &amp; PR</h4>
+        <ul>
+          <li>Digitaler Patientenzwilling</li>
+          <li>Vollständige In-silico-Zulassung</li>
+          <li>Echtzeit-Twins im klinischen Einsatz</li>
+          <li>Zeithorizont weit über zehn Jahre</li>
+        </ul>
+      </div>
+    </div>
+
+    <p style="margin-top:5mm; font-size:9.5pt; color:var(--fg-muted);"><strong style="color:var(--mine-shaft); font-family:var(--font-display); font-size:10pt;">Schublade 01 — heute schon Realität.</strong> Werkzeuge, die im KMU-Maßstab funktionieren. Lebensdauer abschätzen, Varianten vergleichen, Toleranzeinflüsse bewerten. Wer hier nicht mitspielt, lässt die low-hanging fruits liegen.</p>
+
+    <p style="margin-top:3mm; font-size:9.5pt; color:var(--fg-muted);"><strong style="color:var(--mine-shaft); font-family:var(--font-display); font-size:10pt;">Schublade 02 — im Kommen.</strong> Simulationsbasierte Evidenz in der MDR-Revision<sup class="fn">[3]</sup>; In Silico Clinical Trials (heute primär Forschung); Fusion von KI und CM&amp;S — etwa Surrogate-Modelle aus validierten FE-Modellen, die wiederkehrende Auslegungsfragen in Sekunden beantworten.</p><p style="margin-top:3mm; font-size:9.5pt; color:var(--fg-muted);"><strong style="color:var(--mine-shaft); font-family:var(--font-display); font-size:10pt;">Schublade 03 — Forschung &amp; PR.</strong> Der digitale Patientenzwilling. Riesiges Potential, aber Zeitskalen deutlich über zehn Jahren. Mit Interesse beobachten, einsteigen nein.</p>
+
+  </div>
+  <div class="page-footer"><span>K07 · Drei Schubladen</span><span class="pf-num">18</span></div>
+</section>
+
+<!-- ============================================================
+     PAGE 26 — K7 — Was das heute bedeutet + Schluss
+============================================================ -->
+<section class="page" data-screen-label="26 K7 Schluss">
+  <div class="page-header"><span class="ph-mark"><span class="bar"></span><span class="bar t"></span> Kapitel 07</span><span>Was das heute bedeutet</span></div>
+  <div class="page-pad">
+
+    <h2 class="section-title">Was das für Sie heute bedeutet</h2>
+    <p class="lead">Auf den großen Wurf zu setzen ist die teuerste Strategie.</p>
+
+    <p>Wer heute mit einem konkreten Quick Check anfängt, baut die Erfahrung, die Werkzeugkette und das interne Verständnis auf, das nötig ist, um in zwei bis vier Jahren bei den dann tatsächlich geöffneten regulatorischen Türen mitzuspielen.</p>
+
+    <p>Es ist absolut notwendig, Erfahrungen mit Simulation in der Designphase zu sammeln, bevor man überhaupt daran denken sollte, Simulation in der Zulassungs- und der klinischen Phase einzusetzen.</p>
+
+    <p class="pull-quote" style="margin-top:6mm;">Die kleinen Schritte sind die Voraussetzung dafür, später dabei zu sein.</p>
+
+    <div class="imgph" style="margin-top:6mm; min-height:60mm;">
+      <div class="ic">+</div>
+      <span class="label">Platzhalter · Foto</span>
+      <span style="font-size:8.5pt;">Workspace · CAD-Wireframe oder FEM-Heatmap (cool-neutral, leicht entsättigt)</span>
+    </div>
+
+    <div class="cols-2" style="margin-top:6mm; gap:6mm;">
+      <div>
+        <h3 class="sub-title" style="margin-top:0;">Was Sie morgen tun können</h3>
+        <ul class="bullets">
+          <li>Eine offene Frage im Haus identifizieren — CAPA, Auslegung, Konzept.</li>
+          <li>Die Hypothese auf einem Post-it formulieren.</li>
+          <li>Ein 30-Minuten-Gespräch mit jemandem aus der Simulation vereinbaren.</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="sub-title" style="margin-top:0;">Was Sie nicht tun müssen</h3>
+        <ul class="bullets">
+          <li>Eine eigene Berechnungsabteilung aufbauen, bevor Sie wissen, ob sie sich rechnet.</li>
+          <li>Eine Lizenz für 30.000&nbsp;€ unterschreiben, bevor das erste Modell läuft.</li>
+          <li>Auf die fertige MDR-Revision warten, um anzufangen.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="cta-strip" style="margin-top:auto;">
+      <div>
+        <h3>Lassen Sie uns 15 Minuten reden.</h3>
+        <p>Kostenloses Erstgespräch · konkrete Frage aus Ihrem Haus · ehrliche Einschätzung.</p>
+      </div>
+      <div class="cta-btn">boltsbytes.com&nbsp;→</div>
+    </div>
+
+  </div>
+  <div class="page-footer"><span>K07 · Was das heute bedeutet</span><span class="pf-num">19</span></div>
+</section>
+
+<!-- ============================================================
+     PAGE 27 — Anhang A — Glossar
+============================================================ -->
+<section class="page" data-screen-label="27 Glossar">
+  <div class="page-header"><span class="ph-mark"><span class="bar"></span><span class="bar t"></span> Anhang A</span><span>Glossar</span></div>
+  <div class="page-pad">
+    <div class="eyebrow">Anhang A</div>
+    <h1 class="chapter-title" style="margin-top:3mm; font-size:28pt;">Glossar.</h1>
+    <p style="max-width:140mm; color:var(--fg-muted); font-size:10.5pt; margin-top:3mm;">Kompakte Übersicht der wichtigsten Begriffe aus diesem Whitepaper.</p>
+
+    <div class="cols-2" style="margin-top:3mm; gap:8mm;"><style>section[data-screen-label="27 Glossar"] .gloss dt{margin-top:2mm}section[data-screen-label="27 Glossar"] .gloss dd{margin-bottom:1mm}</style>
+      <dl class="gloss">
+        <dt>CM&amp;S</dt><dd>Computational Modeling and Simulation. Sammelbegriff aus dem regulatorischen Sprachgebrauch — das Pendant zur ingenieurnahen Bezeichnung „FEM/CFD/Simulation".</dd>
+        <dt>FEM</dt><dd>Finite-Elemente-Methode. Numerisches Verfahren zur Lösung partieller Differential­gleichungen, in der Mechanik vor allem für Spannung, Verformung, Lebensdauer und thermische Probleme.</dd>
+        <dt>CFD</dt><dd>Computational Fluid Dynamics. Numerische Strömungsmechanik — Innen- und Außen­strömung, Wärmeübergang, gekoppelte Effekte.</dd>
+        <dt>Gekoppelte Simulation</dt><dd>Simulation, bei der zwei oder mehr physikalische Disziplinen (z.&nbsp;B. Strömung und Struktur) miteinander interagieren und gemeinsam gelöst werden.</dd>
+        <dt>Context of Use (COU)</dt><dd>Aus ASME V&amp;V&nbsp;40. Beschreibt präzise, welche Frage ein Modell beantworten soll und in welcher Entscheidung das Ergebnis verwendet wird.</dd>
+        <dt>Model Risk</dt><dd>Aus V&amp;V&nbsp;40. Wahrscheinlichkeit, dass das Modell falsch liegt, multipliziert mit der Konsequenz dieses Fehlers.</dd>
+      </dl>
+      <dl class="gloss">
+        <dt>Decision Consequence</dt><dd>Aus V&amp;V&nbsp;40. Tragweite der Entscheidung, die auf dem Modellergebnis beruht. Hohe Konsequenz zieht hohe Anforderungen an die Glaubwürdigkeit nach sich.</dd>
+        <dt>Credibility</dt><dd>Vertrauen in die Vorhersage­fähigkeit eines Modells im definierten COU. Je höher das Modell-Risiko, desto höher die Anforderungen.</dd>
+        <dt>V&amp;V — Verifikation und Validierung</dt><dd>Verifikation klärt, ob das Modell numerisch korrekt gelöst wird („das Modell richtig lösen"). Validierung klärt, ob es die Realität abbildet („das richtige Modell lösen").</dd>
+        <dt>Sensitivitätsanalyse</dt><dd>Untersuchung, wie stark sich Eingangs­größen auf eine Zielgröße auswirken. Identifiziert die wichtigsten Einflussparameter.</dd>
+        <dt>ISCT</dt><dd>In Silico Clinical Trials. Klinische Studien teilweise oder vollständig durch validierte Patientenmodelle ersetzt oder ergänzt. Heute primär Forschungsfeld.</dd>
+        <dt>Digital Twin</dt><dd>Numerisches Abbild eines konkreten realen Objekts (Bauteil, Patient:in, System), das im Idealfall durch Live-Daten gespeist wird.</dd>
+        <dt>CAPA</dt><dd>Corrective and Preventive Action. Prozess zur Behebung eines Problems (korrektiv) und zur Vermeidung gleichartiger in Zukunft (präventiv). Zentral in ISO&nbsp;13485 und FDA QMSR.</dd>
+        <dt>Wirksamkeitsnachweis</dt><dd>Beleg im CAPA-Kontext, dass eine Korrekturmaßnahme das Problem behoben und kein neues geschaffen hat.</dd>
+      </dl>
+    </div>
+
+  </div>
+  <div class="page-footer"><span>Anhang A · Glossar</span><span class="pf-num">20</span></div>
+</section>
+
+<!-- ============================================================
+     PAGE 28 — Anhang B — Regulatorischer Schnellüberblick
+============================================================ -->
+<section class="page" data-screen-label="28 Anhang B">
+  <div class="page-header"><span class="ph-mark"><span class="bar"></span><span class="bar t"></span> Anhang B</span><span>Regulatorischer Schnellüberblick</span></div>
+  <div class="page-pad">
+    <div class="eyebrow">Anhang B</div>
+    <h1 class="chapter-title" style="margin-top:4mm; font-size:30pt;">Regulatorischer<br>Schnellüberblick.</h1>
+
+    <p style="margin-top:3mm; max-width:140mm; color:var(--fg-muted); font-size:10.5pt;">Acht Dokumente reichen, um die Spielregeln zu kennen.</p>
+
+    <table class="itable" style="margin-top:6mm;">
+      <thead><tr><th style="width:24%">Dokument</th><th style="width:26%">Geltungsbereich</th><th>Was es für Simulation bedeutet</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="doc">MDR 2017/745</td>
+          <td>EU-Hersteller, EWR-Markt.</td>
+          <td>Pflicht zum Performance-Nachweis. Simulation als Evidenzbaustein zulässig, wenn Glaubwürdigkeit nachgewiesen ist.</td>
+        </tr>
+        <tr>
+          <td class="doc">MDR-Revision 2026</td>
+          <td>EU-Reformpaket, im Parlament in Behandlung.</td>
+          <td>Erleichterungen für simulationsgestützte Performance-Nachweise erwartet. Heute „erstes regulatorisches Signal".</td>
+        </tr>
+        <tr>
+          <td class="doc">FDA QMSR<br><small style="color:var(--fg-muted); font-weight:400; font-family:var(--font-sans);">21 CFR Part 820</small></td>
+          <td>US-Hersteller, in Kraft 02.02.2026.</td>
+          <td>Harmonisiert mit ISO&nbsp;13485:2016. Verschiebt CAPA in den regulatorischen Fokus. Simulationsgestützte RCA gewinnt an Bedeutung.</td>
+        </tr>
+        <tr>
+          <td class="doc">ISO 13485:2016</td>
+          <td>QM-Systeme — internationaler Standard.</td>
+          <td>Prozessualer Rahmen für jede Methodik im Haus. Verlangt Dokumentation und Reproduzierbarkeit.</td>
+        </tr>
+        <tr>
+          <td class="doc">ISO 14971:2019</td>
+          <td>Risikomanagement Medizinprodukte.</td>
+          <td>Eine Simulation, die ein Risiko bewertet oder Maßnahmen­wirksamkeit nachweist, muss in den 14971-Prozess eingebettet sein.</td>
+        </tr>
+        <tr>
+          <td class="doc">ASME V&amp;V 40-2018</td>
+          <td>US-Standard, international etabliert.</td>
+          <td>Definiert Vokabular (COU, Model Risk, Decision Consequence, Credibility) und Vorgehen für V&amp;V-Tiefe.</td>
+        </tr>
+        <tr>
+          <td class="doc">FDA Credibility Guidance</td>
+          <td>FDA-Submissions, 2023.</td>
+          <td>Konkretisiert für die FDA, wie Modell-Glaubwürdigkeit nachzuweisen ist. Eng an V&amp;V&nbsp;40.</td>
+        </tr>
+        <tr>
+          <td class="doc">ISO 10993-17:2023</td>
+          <td>Toxikologische Risikobewertung.</td>
+          <td>Relevant bei Materialalterungs­modellen gegen toxikologische Belastungsgrenzen.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="callout"><span class="label">Kurz zur Einordnung</span><p>Im KMU-Alltag braucht es selten mehr. Gelegentlich dazu kommen produktspezifische Normen (IEC&nbsp;60601, ISO&nbsp;7864).</p></div>
+
+  </div>
+  <div class="page-footer"><span>Anhang B · Regulatorischer Schnellüberblick</span><span class="pf-num">21</span></div>
+</section>
+
+<!-- ============================================================
+     PAGE 29 — Anhang C — Quellen
+============================================================ -->
+<section class="page" data-screen-label="29 Anhang C">
+  <div class="page-header"><span class="ph-mark"><span class="bar"></span><span class="bar t"></span> Anhang C</span><span>Quellen</span></div>
+  <div class="page-pad">
+    <div class="eyebrow">Anhang C</div>
+    <h1 class="chapter-title" style="margin-top:4mm; font-size:30pt;">Quellen &amp; weiter­führende<br>Materialien.</h1>
+
+    <h2 class="section-title">Endnoten</h2>
+    <ol class="sources">
+      <li>U.S. Food and Drug Administration: <em>Assessing the Credibility of Computational Modeling and Simulation in Medical Device Submissions.</em> Guidance for Industry and FDA Staff, November 2023. <span style="color:var(--azure-radiance); font-family:var(--font-mono); font-size:8.5pt;">fda.gov/media/154985/download</span></li>
+      <li>U.S. Food and Drug Administration: <em>Quality Management System Regulation</em> (21&nbsp;CFR Part&nbsp;820). Final Rule, in Kraft seit 02.&nbsp;Februar 2026. Harmonisiert mit ISO&nbsp;13485:2016.</li>
+      <li>Europäisches Parlament / Europäische Kommission: <em>MDR-Revisionspaket 2025/2026.</em> Stand April 2026, Abschluss bis Ende 2026 angestrebt. Vergleichende Berichterstattung: med-eng.de, devicemed.de.</li>
+      <li>American Society of Mechanical Engineers: <em>ASME V&amp;V 40-2018 — Assessing Credibility of Computational Modeling Through Verification and Validation: Application to Medical Devices.</em> ASME, 2018.</li>
+    </ol>
+
+    <div class="cols-2" style="margin-top:6mm; gap:8mm;">
+      <div>
+        <h2 class="section-title" style="margin-top:0; font-size:13pt;">Weiterführend regulatorisch</h2>
+        <ul class="sources unbracketed">
+          <li>ISO 13485:2016 — Quality management systems for medical devices.</li>
+          <li>ISO 14971:2019 — Application of risk management to medical devices.</li>
+          <li>ISO 10993-17:2023 — Toxicological risk assessment of constituents released from medical devices.</li>
+        </ul>
+
+        <h2 class="section-title" style="font-size:13pt;">Wissenschaftlich &amp; methodisch</h2>
+        <ul class="sources unbracketed">
+          <li>Pathmanathan et al. (2024). Credibility Assessment of In Silico Clinical Trials for Medical Devices. <em>PLOS Computational Biology</em>.</li>
+          <li>Aldieri et al. (2023). V&amp;V und Unsicherheits­quantifizierung: Anwendung von ASME V&amp;V 40 auf das BBCT. <em>CMPB</em>.</li>
+          <li>Bischoff et al. (2023). Risk and Credibility Framework for In Silico Clinical Trials. <em>CMPB</em>.</li>
+          <li>Briant et al. (2022). Real-World Data for Model Credibility.</li>
+          <li>Craven et al. (2025). FDA/MDIC Symposium 2024 Summary on CM&amp;S for Medical Devices.</li>
+          <li>Samei et al. — Virtual Imaging Trials, Duke University.</li>
+          <li>The future of in silico trials and digital twins, <em>PNAS Nexus</em> 2025.</li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="section-title" style="margin-top:0; font-size:13pt;">Branche &amp; Initiativen</h2>
+        <ul class="sources unbracketed">
+          <li>MedicalMountains GmbH — Branchencluster Medizintechnik. Podcast <em>MedTalk On Air</em>.</li>
+          <li>CASE4Med — Branchenprojekt unter Leitung von MedicalMountains zur Verstetigung von Simulation in MedTech-KMU.</li>
+          <li>Avicenna Alliance — Industrieverband für In&nbsp;Silico Medicine.</li>
+          <li>Ebenbuild GmbH — TUM-Spinoff, patientenspezifischer Lungen-Digital-Twin.</li>
+          <li>FDA CAPA Definitive Guide 2026, The FDA Group.</li>
+          <li>MDR-Revision EU-Parlament 2026 — Berichterstattung devicemed.de, med-eng.de.</li>
+        </ul>
+
+        <h2 class="section-title" style="font-size:13pt;">Tools &amp; Plattformen</h2>
+        <ul class="sources unbracketed">
+          <li>SimScale — Cloud-basierte Simulationsplattform. Physics-AI.</li>
+          <li>FEBio — Open-Source-Solver für Biomechanik und Strukturmechanik.</li>
+          <li>Emmi.AI — Spezialisierter Anbieter für KI-erweiterte Simulation.</li>
+          <li>ANSYS — Klassischer kommerzieller FEM-/CFD-Solver, Workbench-Umgebung.</li>
+          <li>SolidWorks · onshape — CAD-Werkzeuge in Kombination mit Simulationsworkflows.</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+  <div class="page-footer"><span>Anhang C · Quellen</span><span class="pf-num">22</span></div>
+</section>
+
+<!-- ============================================================
+     PAGE 30 — Über bolts&bytes / Kontakt / Backcover
+============================================================ -->
+<section class="page" data-screen-label="30 Über und Kontakt">
+  <div class="page-header"><span class="ph-mark"><span class="bar"></span><span class="bar t"></span> Über bolts&amp;bytes</span><span>Kontakt &amp; Impressum</span></div>
+  <div class="page-pad">
+    <div class="eyebrow">Über</div>
+    <h1 class="chapter-title" style="margin-top:4mm; font-size:30pt;">Über bolts&amp;bytes<br>engineering.</h1>
+
+    <p style="margin-top:6mm; font-size:11pt; max-width:150mm;">bolts&amp;bytes engineering e.U. ist ein Ingenieurbüro für Medizintechnik &amp; Feinmechanik mit Sitz in Salzburg. Hinter dem Büro stehe ich, Christoph Moosbauer. Seit dem Medizintechnik-Studium vor 15 Jahren fokussiere ich mich auf simulationsbasierte Produktentwicklung im regulatorischen Umfeld — schwerpunktmäßig in Entwicklung und Simulation chirurgischer Instrumente und Power Tools.</p>
+
+    <div class="cols-2" style="margin-top:6mm; gap:6mm;">
+      <div class="sidebar-note">
+        <div class="hd">Schwerpunkte</div>
+        <p>FEM-Strukturmechanik (statisch, dynamisch, Lebensdauer) · CFD und gekoppelte Probleme · thermisch-mechanische Kopplung · Materialalterung · Toleranz- und Sensitivitätsanalysen · ISO-13485-konforme Entwicklung · MDR- und FDA-Kontext · ASME V&amp;V 40 · FDA Credibility-Framework.</p>
+      </div>
+      <div class="sidebar-note">
+        <div class="hd">Werkzeuge</div>
+        <p>SimScale (cloudbasiert) · FEBio (Open Source, Biomechanik) · ANSYS Workbench · SolidWorks und onshape für CAD und Modell­aufbereitung. Tool-Wahl folgt den Projektanforderungen, nicht der Lizenzschublade.</p>
+      </div>
+    </div>
+
+    <p style="margin-top:5mm; font-size:11pt; max-width:150mm;"><strong>Wie ich arbeite.</strong> Als Sparringspartner, nicht als Komplettanbieter. Punktuelle, fokussierte Zusammenarbeit mit dem internen Team. Modelle, Annahmen und Entscheidungslogik bleiben transparent, das Know-how landet beim Kunden, nicht nur in einem Berichts-PDF. Als kleines EPU ist mir wichtig, flexibel, pragmatisch und mit minimalem Overhead reagieren zu können.</p>
+    <p style="font-size:11pt; max-width:150mm;"><strong>Region.</strong> Projekte im DACH-Raum vor Ort oder remote möglich.</p>
+
+    <div class="about-card" style="margin-top:7mm;">
+      <h3>Auf ein Wort.</h3>
+      <p>Sie haben einen offenen Fall im Haus und sind nicht sicher, ob Simulation der richtige Hebel ist? Schreiben Sie mir. Erstgespräch ist kostenlos, ehrlich und unverbindlich.</p>
+      <dl class="contact">
+        <dt>E-Mail</dt><dd>christoph@boltsbytes.com</dd>
+        <dt>Web</dt><dd>www.boltsbytes.com</dd>
+        <dt>LinkedIn</dt><dd>Christoph Moosbauer</dd>
+        <dt>Sitz</dt><dd>Salzburg, Österreich</dd>
+      </dl>
+    </div>
+
+    <div style="margin-top:auto; padding-top:8mm; border-top:1px solid var(--border); display:flex; justify-content:space-between; align-items:flex-end; font-size:8.5pt; color:var(--fg-muted); font-family:var(--font-mono); letter-spacing:.04em;">
+      <div>
+        <div style="font-family:var(--font-display); font-weight:700; font-size:11pt; color:var(--mine-shaft); letter-spacing:-0.01em;">bolts&amp;bytes engineering e.U.</div>
+        <div style="margin-top:2mm;">Whitepaper · Simulation in der MedTech<br>Ausgabe 01 / 2026 · April 2026 · Salzburg</div>
+      </div>
+      <div style="text-align:right;">
+        © 2026 Christoph Moosbauer<br>Alle Rechte vorbehalten.
+      </div>
+    </div>
+
+  </div>
+  <div class="page-footer"><span>Über · Kontakt · Impressum</span><span class="pf-num">23</span></div>
+</section>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,265 @@
+/* bolts&bytes engineering — colors_and_type.css
+ * Single source of truth for brand tokens.
+ * Import once; use vars in product CSS.
+ *
+ * NOTE: the brand's display typeface is not specified. I'm using
+ *   - Space Grotesk (display / headings) — engineered, geometric, confident
+ *   - Inter (UI / body) — reliable, legible across sizes
+ *   - JetBrains Mono (code / numerics) — for data, values, part numbers
+ * Flagged for review — ask Chris for the intended typeface if there is one.
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+:root {
+  /* ─────────────────────────────────────────────
+   * PALETTE — raw swatches from Farbpalette.pdf
+   * ───────────────────────────────────────────── */
+  --wild-sand:        #f4f4f4;   /* surface / page bg */
+  --oxford-blue:      #333c4e;   /* deep neutral, ink-on-light */
+  --mine-shaft:       #212121;   /* near-black, primary text */
+  --azure-radiance:   #007bff;   /* signal / primary accent */
+  --amber:            #ffc107;   /* highlight / warmth */
+  --bright-turquoise: #00e6e6;   /* technical accent / data */
+
+  /* Light-side tints (derived, for fills, hovers, scales) */
+  --azure-100: #e6f2ff;
+  --azure-200: #b8dcff;
+  --azure-300: #7fbaff;
+  --azure-500: #007bff;
+  --azure-600: #0062cc;
+  --azure-700: #004a99;
+
+  --amber-100: #fff6da;
+  --amber-200: #ffe8a1;
+  --amber-500: #ffc107;
+  --amber-600: #cc9a06;
+
+  --turquoise-100: #ccffff;
+  --turquoise-500: #00e6e6;
+  --turquoise-700: #00a3a3;
+
+  /* Neutral scale, anchored to oxford-blue + mine-shaft */
+  --neutral-0:   #ffffff;
+  --neutral-50:  #f4f4f4;   /* = wild-sand */
+  --neutral-100: #ebebeb;
+  --neutral-200: #d9d9d9;
+  --neutral-300: #bfbfbf;
+  --neutral-400: #8c8c8c;
+  --neutral-500: #595959;
+  --neutral-600: #3f4654;   /* near oxford-blue */
+  --neutral-700: #333c4e;   /* = oxford-blue */
+  --neutral-800: #212121;   /* = mine-shaft */
+  --neutral-900: #111111;
+
+  /* ─────────────────────────────────────────────
+   * SEMANTIC TOKENS
+   * Use these in components, not the raw palette.
+   * ───────────────────────────────────────────── */
+  /* Surfaces */
+  --bg:            var(--wild-sand);
+  --bg-elevated:   var(--neutral-0);
+  --bg-sunken:     #eaeaea;
+  --bg-inverse:    var(--mine-shaft);
+
+  /* Foregrounds */
+  --fg:            var(--mine-shaft);        /* primary text */
+  --fg-muted:      var(--neutral-600);       /* secondary text */
+  --fg-subtle:     var(--neutral-400);       /* tertiary, captions */
+  --fg-inverse:    var(--wild-sand);         /* text on dark bg */
+  --fg-on-accent:  #ffffff;
+
+  /* Accents */
+  --accent:              var(--azure-radiance);
+  --accent-hover:        var(--azure-600);
+  --accent-active:       var(--azure-700);
+  --accent-soft:         var(--azure-100);
+  --accent-soft-border:  var(--azure-200);
+
+  --highlight:           var(--amber);       /* warm emphasis */
+  --highlight-soft:      var(--amber-100);
+
+  --tech:                var(--bright-turquoise);   /* data / technical */
+  --tech-ink:            var(--turquoise-700);      /* legible turquoise on light */
+  --tech-soft:           var(--turquoise-100);
+
+  /* Lines */
+  --border:         #e0e0e0;
+  --border-strong:  #c8c8c8;
+  --border-focus:   var(--azure-radiance);
+  --border-inverse: #3a4253;
+
+  /* Status — kept within brand where possible */
+  --success:       #10a36a;
+  --success-soft:  #e6f6ee;
+  --warning:       var(--amber);
+  --warning-soft:  var(--amber-100);
+  --danger:        #d93025;
+  --danger-soft:   #fde7e5;
+  --info:          var(--azure-radiance);
+  --info-soft:     var(--azure-100);
+
+  /* ─────────────────────────────────────────────
+   * TYPOGRAPHY — families
+   * ───────────────────────────────────────────── */
+  --font-display: 'Space Grotesk', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-sans:    'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono:    'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+  /* Type scale — modest, engineering-minded, no flourish */
+  --fs-12: 0.75rem;
+  --fs-13: 0.8125rem;
+  --fs-14: 0.875rem;
+  --fs-15: 0.9375rem;
+  --fs-16: 1rem;
+  --fs-18: 1.125rem;
+  --fs-20: 1.25rem;
+  --fs-24: 1.5rem;
+  --fs-28: 1.75rem;
+  --fs-32: 2rem;
+  --fs-40: 2.5rem;
+  --fs-48: 3rem;
+  --fs-56: 3.5rem;
+  --fs-64: 4rem;
+  --fs-80: 5rem;
+
+  /* Line heights */
+  --lh-tight:   1.08;
+  --lh-snug:    1.2;
+  --lh-normal:  1.45;
+  --lh-relaxed: 1.6;
+
+  /* Letter spacing */
+  --tracking-tight:  -0.02em;
+  --tracking-normal: 0;
+  --tracking-wide:   0.04em;
+  --tracking-caps:   0.08em;
+
+  /* Weights */
+  --fw-regular:  400;
+  --fw-medium:   500;
+  --fw-semibold: 600;
+  --fw-bold:     700;
+
+  /* ─────────────────────────────────────────────
+   * SPACING — 4px base
+   * ───────────────────────────────────────────── */
+  --space-1:  4px;
+  --space-2:  8px;
+  --space-3:  12px;
+  --space-4:  16px;
+  --space-5:  20px;
+  --space-6:  24px;
+  --space-8:  32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+
+  /* Radii — restrained. Logo uses soft-rounded bar caps; mirror that. */
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-pill: 999px;
+
+  /* Shadows — single direction, soft, not dramatic */
+  --shadow-xs: 0 1px 2px rgba(33,33,33,0.06);
+  --shadow-sm: 0 1px 3px rgba(33,33,33,0.08), 0 1px 2px rgba(33,33,33,0.04);
+  --shadow-md: 0 4px 12px rgba(33,33,33,0.08), 0 2px 4px rgba(33,33,33,0.04);
+  --shadow-lg: 0 12px 32px rgba(33,33,33,0.10), 0 4px 8px rgba(33,33,33,0.04);
+  --shadow-focus: 0 0 0 3px rgba(0,123,255,0.25);
+
+  /* Motion — calm, mechanical, not springy */
+  --dur-fast:   120ms;
+  --dur-normal: 180ms;
+  --dur-slow:   280ms;
+  --ease-out:   cubic-bezier(0.2, 0.6, 0.2, 1);
+  --ease-in:    cubic-bezier(0.4, 0, 1, 1);
+  --ease-io:    cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ─────────────────────────────────────────────
+ * ELEMENT DEFAULTS — semantic heading styles.
+ * Opt-in via `.prose` class to avoid leaking into components.
+ * ───────────────────────────────────────────── */
+
+html, body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-size: var(--fs-16);
+  line-height: var(--lh-normal);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.prose h1, .h1 {
+  font-family: var(--font-display);
+  font-weight: var(--fw-bold);
+  font-size: var(--fs-56);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--tracking-tight);
+  color: var(--fg);
+}
+.prose h2, .h2 {
+  font-family: var(--font-display);
+  font-weight: var(--fw-semibold);
+  font-size: var(--fs-40);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--tracking-tight);
+}
+.prose h3, .h3 {
+  font-family: var(--font-display);
+  font-weight: var(--fw-semibold);
+  font-size: var(--fs-28);
+  line-height: var(--lh-snug);
+  letter-spacing: var(--tracking-tight);
+}
+.prose h4, .h4 {
+  font-family: var(--font-sans);
+  font-weight: var(--fw-semibold);
+  font-size: var(--fs-20);
+  line-height: var(--lh-snug);
+}
+.prose p, .body {
+  font-size: var(--fs-16);
+  line-height: var(--lh-relaxed);
+  color: var(--fg);
+  text-wrap: pretty;
+  max-width: 68ch;
+}
+.small, .caption {
+  font-size: var(--fs-13);
+  color: var(--fg-muted);
+  line-height: var(--lh-normal);
+}
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: var(--fs-12);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  color: var(--fg-muted);
+}
+.code, code, kbd, samp {
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+  background: var(--bg-sunken);
+  padding: 0.12em 0.36em;
+  border-radius: var(--radius-xs);
+  color: var(--neutral-700);
+}
+.num, .numeric {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+}
+.claim {
+  font-family: var(--font-display);
+  font-weight: var(--fw-medium);
+  font-style: italic;
+  color: var(--oxford-blue);
+}
